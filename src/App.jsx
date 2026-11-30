@@ -24,6 +24,9 @@ const App = () => {
       const data = await res.json();
       setUser(data);
 
+      let url2 = `https://api.github.com/users/${encodeURIComponent(username)}/repos`;
+      const res2 = await fetch(url2);
+
     }
     catch (err) {
       setError(err.message);
