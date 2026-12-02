@@ -6,6 +6,7 @@ const App = () => {
 
   const [username, setUsername] = useState("");
   const [user, setUser] = useState(null);
+  const [repo, setRepo] = useState([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -13,6 +14,7 @@ const App = () => {
     e.preventDefault();
     setError("");
     setUser(null);
+    setRepo([]);
 
     try {
       setLoading(true);
@@ -26,6 +28,11 @@ const App = () => {
 
       let url2 = `https://api.github.com/users/${encodeURIComponent(username)}/repos`;
       const res2 = await fetch(url2);
+
+      if (!res2.ok) throw new Error("Repositories not found");
+
+      const data2 = await res2.json();
+      setRepo(data2);
 
     }
     catch (err) {
@@ -63,6 +70,21 @@ const App = () => {
           <a href={user.html_url} target="_blank" rel="noopener noreferrer">
             View Github
           </a>
+        </div>
+      )}
+    </div>
+
+    <div className="repos">
+      {repo.length > 0 && (
+        <div>
+          <h1>Repository Detail</h1>
+          {repo.map((val) => (
+            <h2 key={val.id}>
+              <a href={val.html_url} target="_blank" rel="noopener noreferrer">
+                {val.name}
+              </a>
+            </h2>
+          ))}
         </div>
       )}
     </div>
